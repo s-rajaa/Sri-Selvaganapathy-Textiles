@@ -264,10 +264,9 @@
 
     @media (max-width: 768px) {
       section {
-        scroll-margin-top: 400px;
+        scroll-margin-top: 80px;
       }
 
-      /* FIX: Mobile scroll padding to account for sticky navbar */
       html {
         scroll-padding-top: 80px;
       }
@@ -304,7 +303,7 @@
       transform: translateX(6px);
     }
 
-    /* intro step animations */
+    /* intro step animations (welcome only) */
     .intro-welcome {
       transition: all 0.8s cubic-bezier(0.25, 0.46, 0.45, 0.94);
     }
@@ -313,43 +312,6 @@
       opacity: 0;
       transform: translateY(-20px) scale(0.96);
       filter: blur(4px);
-    }
-
-    .intro-sub.exit {
-      opacity: 0;
-      transform: translateY(-10px);
-      filter: blur(2px);
-    }
-
-    .intro-fade-up {
-      opacity: 0;
-      transform: translateY(20px);
-      transition: opacity 0.7s ease, transform 0.7s ease;
-    }
-
-    .intro-fade-up.show {
-      opacity: 1;
-      transform: translateY(0);
-    }
-
-    .intro-fade-up.delay-1 {
-      transition-delay: 0.1s;
-    }
-
-    .intro-fade-up.delay-2 {
-      transition-delay: 0.3s;
-    }
-
-    /* nikill image animation */
-    .nikill-img-wrap {
-      opacity: 0;
-      transform: scale(0.92);
-      transition: opacity 0.8s ease, transform 0.8s ease;
-    }
-
-    .nikill-img-wrap.show {
-      opacity: 1;
-      transform: scale(1);
     }
 
     /* main site entrance */
@@ -399,7 +361,7 @@
       transform: scaleY(1) translateY(0);
       opacity: 1;
       visibility: visible;
-      max-height: 600px;
+      max-height: 700px;
       overflow: visible;
     }
 
@@ -423,49 +385,308 @@
       transform: translateX(-8px);
     }
 
-    #mobileMenu.open a {
+    #mobileMenu.open a:nth-child(1) { transition-delay: 0.05s; }
+    #mobileMenu.open a:nth-child(2) { transition-delay: 0.10s; }
+    #mobileMenu.open a:nth-child(3) { transition-delay: 0.15s; }
+    #mobileMenu.open a:nth-child(4) { transition-delay: 0.20s; }
+    #mobileMenu.open a:nth-child(5) { transition-delay: 0.25s; }
+    #mobileMenu.open a:nth-child(6) { transition-delay: 0.30s; }
+    #mobileMenu.open a:nth-child(7) { transition-delay: 0.35s; }
+    #mobileMenu.open a:nth-child(8) { transition-delay: 0.40s; }
+    #mobileMenu.open a:nth-child(9) { transition-delay: 0.45s; }
+
+    /* ===== GALLERY ===== */
+    .gallery-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 1.25rem;
+    }
+
+    @media (min-width: 640px) {
+      .gallery-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+    @media (min-width: 1024px) {
+      .gallery-grid {
+        grid-template-columns: repeat(3, 1fr);
+      }
+    }
+
+    .gallery-item {
+      position: relative;
+      overflow: hidden;
+      border-radius: 1.25rem;
+      background: #ffffff;
+      aspect-ratio: 4 / 3;
+      cursor: pointer;
+      box-shadow: 0 12px 28px -10px rgba(0, 0, 0, 0.12), 0 4px 12px rgba(0, 0, 0, 0.04);
+      transition: transform 0.35s ease, box-shadow 0.35s ease;
+      border: 1px solid rgba(201, 169, 110, 0.25);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .gallery-item:hover {
+      transform: translateY(-6px);
+      box-shadow: 0 24px 40px -14px rgba(0, 0, 0, 0.2);
+    }
+
+    /* Show the complete image, no cropping, no distortion */
+    .gallery-item img {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      object-position: center;
+      display: block;
+      background: #ffffff;
+      transition: transform 0.6s ease, filter 0.4s ease;
+    }
+
+    .gallery-item:hover img {
+      transform: scale(1.03);
+      filter: brightness(1.02);
+    }
+
+    .gallery-item::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(to top, rgba(30, 42, 47, 0.28), transparent 55%);
+      opacity: 0;
+      transition: opacity 0.35s ease;
+      pointer-events: none;
+    }
+
+    .gallery-item:hover::after {
       opacity: 1;
-      transform: translateX(0);
     }
 
-    #mobileMenu.open a:nth-child(1) {
-      transition-delay: 0.05s;
+    .gallery-item .gallery-zoom-icon {
+      position: absolute;
+      bottom: 14px;
+      right: 14px;
+      width: 38px;
+      height: 38px;
+      border-radius: 50%;
+      background: rgba(251, 248, 243, 0.92);
+      color: #c9a96e;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 15px;
+      opacity: 0;
+      transform: translateY(8px);
+      transition: all 0.3s ease;
+      pointer-events: none;
+      z-index: 2;
     }
 
-    #mobileMenu.open a:nth-child(2) {
-      transition-delay: 0.10s;
+    .gallery-item:hover .gallery-zoom-icon {
+      opacity: 1;
+      transform: translateY(0);
     }
 
-    #mobileMenu.open a:nth-child(3) {
-      transition-delay: 0.15s;
+    /* Fallback shown if an image file is missing */
+    .gallery-item.img-missing {
+      background: #f3ede6;
     }
 
-    #mobileMenu.open a:nth-child(4) {
-      transition-delay: 0.20s;
+    .gallery-item.img-missing img {
+      opacity: 0;
+      position: absolute;
+      pointer-events: none;
     }
 
-    #mobileMenu.open a:nth-child(5) {
-      transition-delay: 0.25s;
+    .gallery-missing-msg {
+      display: none;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 0.4rem;
+      text-align: center;
+      padding: 1rem;
+      color: #1e2a2f;
+      font-size: 0.8rem;
+      line-height: 1.3;
+      z-index: 1;
     }
 
-    #mobileMenu.open a:nth-child(6) {
-      transition-delay: 0.30s;
+    .gallery-item.img-missing .gallery-missing-msg {
+      display: flex;
     }
 
-    #mobileMenu.open a:nth-child(7) {
-      transition-delay: 0.35s;
+    .gallery-missing-msg i {
+      font-size: 1.4rem;
+      color: #c9a96e;
     }
 
-    #mobileMenu.open a:nth-child(8) {
-      transition-delay: 0.40s;
+    .gallery-missing-msg .missing-file {
+      font-weight: 600;
+      color: #1e2a2f;
+      word-break: break-all;
+    }
+
+    /* ===== LIGHTBOX ===== */
+    .lightbox-overlay {
+      position: fixed;
+      inset: 0;
+      z-index: 2000;
+      background: rgba(15, 22, 26, 0.92);
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      opacity: 0;
+      visibility: hidden;
+      transition: opacity 0.35s ease, visibility 0.35s ease;
+      padding: 1.5rem;
+    }
+
+    .lightbox-overlay.open {
+      opacity: 1;
+      visibility: visible;
+    }
+
+    .lightbox-content {
+      position: relative;
+      max-width: 90vw;
+      max-height: 85vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transform: scale(0.94);
+      transition: transform 0.35s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+    }
+
+    .lightbox-overlay.open .lightbox-content {
+      transform: scale(1);
+    }
+
+    .lightbox-content img {
+      max-width: 90vw;
+      max-height: 82vh;
+      width: auto;
+      height: auto;
+      object-fit: contain;
+      object-position: center;
+      border-radius: 1rem;
+      box-shadow: 0 30px 80px rgba(0, 0, 0, 0.6);
+      border: 2px solid rgba(201, 169, 110, 0.35);
+      background: #ffffff;
+      padding: 0.5rem;
+    }
+
+    .lightbox-close {
+      position: absolute;
+      top: -52px;
+      right: 0;
+      width: 44px;
+      height: 44px;
+      border-radius: 50%;
+      background: rgba(251, 248, 243, 0.14);
+      border: 1px solid rgba(201, 169, 110, 0.5);
+      color: #fbf8f3;
+      font-size: 20px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      transition: all 0.25s ease;
+    }
+
+    .lightbox-close:hover {
+      background: #c9a96e;
+      color: #1e2a2f;
+      transform: rotate(90deg);
+    }
+
+    .lightbox-nav {
+      position: absolute;
+      top: 50%;
+      transform: translateY(-50%);
+      width: 48px;
+      height: 48px;
+      border-radius: 50%;
+      background: rgba(251, 248, 243, 0.14);
+      border: 1px solid rgba(201, 169, 110, 0.5);
+      color: #fbf8f3;
+      font-size: 18px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      transition: all 0.25s ease;
+      z-index: 5;
+    }
+
+    .lightbox-nav:hover {
+      background: #c9a96e;
+      color: #1e2a2f;
+    }
+
+    .lightbox-prev {
+      left: -68px;
+    }
+
+    .lightbox-next {
+      right: -68px;
+    }
+
+    .lightbox-counter {
+      position: absolute;
+      bottom: -46px;
+      left: 50%;
+      transform: translateX(-50%);
+      color: #fbf8f3;
+      font-size: 0.8rem;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      opacity: 0.75;
+      white-space: nowrap;
+    }
+
+    @media (max-width: 900px) {
+      .lightbox-prev { left: 8px; }
+      .lightbox-next { right: 8px; }
+      .lightbox-close {
+        top: -50px;
+        right: 0;
+        width: 40px;
+        height: 40px;
+        font-size: 18px;
+      }
+      .lightbox-content img {
+        max-width: 94vw;
+        max-height: 72vh;
+      }
+    }
+
+    @media (max-width: 640px) {
+      .lightbox-overlay {
+        padding: 0.75rem;
+      }
+      .lightbox-nav {
+        width: 40px;
+        height: 40px;
+        font-size: 15px;
+      }
+      .lightbox-prev { left: 4px; }
+      .lightbox-next { right: 4px; }
+      .lightbox-counter {
+        bottom: -38px;
+        font-size: 0.7rem;
+      }
     }
   </style>
 </head>
 
 <body>
-  <!-- LOADING SCREEN (two-step intro with cinematic transition) -->
+  <!-- LOADING SCREEN (company welcome only) -->
   <div id="loadingScreen" class="loading-screen">
-    <!-- Welcome step -->
     <div id="introStep1" class="flex flex-col items-center justify-center text-center px-6">
       <div class="loader-thread mb-6 intro-welcome"></div>
       <h1 id="welcomeTitle" class="text-4xl md:text-5xl font-playfair text-navy tracking-wide intro-welcome">Welcome to
@@ -473,19 +694,6 @@
       </h1>
       <p id="welcomeSub" class="text-navy/60 mt-3 text-sm uppercase tracking-widest intro-welcome">Premium cotton ·
         manufacturing · wholesale</p>
-    </div>
-
-    <!-- Developer step (hidden initially) with Nikill image -->
-    <div id="introStep2" class="hidden flex flex-col items-center justify-center text-center px-6 py-3">
-      <div id="nikillImage"
-        class="nikill-img-wrap relative w-48 h-48 md:w-56 md:h-56 rounded-full overflow-hidden border-4 border-gold/30 shadow-xl mb-3 bg-[#e8dfd0] flex items-center justify-center flex-shrink-0">
-        <img src="nikil.jpeg" alt="Nikill Kamaraj" class="w-full h-full object-cover">
-      </div>
-      <p id="devName" class="text-base md:text-lg font-medium text-navy intro-fade-up">Developed by <span
-          class="font-semibold">Nikill Kamaraj</span></p>
-      <p id="devTitle" class="text-navy/70 text-xs md:text-sm mt-0.5 intro-fade-up delay-1">Assistant Manager — Sri
-        Selvaganapathy Textiles</p>
-      <div class="mt-2 w-12 h-0.5 bg-gold/40 intro-fade-up delay-2"></div>
     </div>
   </div>
 
@@ -503,11 +711,12 @@
           <span class="text-2xl font-playfair font-bold tracking-tight text-navy">Sri Selvaganapathy <span
               class="text-gold">Textiles</span></span>
         </div>
-        <nav class="hidden md:flex items-center gap-8 text-sm font-medium text-navy/80">
+        <nav class="hidden md:flex items-center gap-6 text-sm font-medium text-navy/80">
           <a href="#home" class="nav-link transition">Home</a>
           <a href="#about" class="nav-link transition">About</a>
           <a href="#products" class="nav-link transition">Products</a>
           <a href="#manufacturing" class="nav-link transition">Manufacturing</a>
+          <a href="#gallery" class="nav-link transition">Gallery</a>
           <a href="#quality" class="nav-link transition">Quality</a>
           <a href="#team" class="nav-link transition">Team</a>
           <a href="#contact" class="nav-link transition">Contact</a>
@@ -515,7 +724,7 @@
               class="fab fa-whatsapp mr-2"></i>WhatsApp</a>
         </nav>
         <!-- Mobile hamburger -->
-        <button id="menuBtn" class="md:hidden text-2xl text-navy focus:outline-none"><i
+        <button id="menuBtn" class="md:hidden text-2xl text-navy focus:outline-none" aria-label="Open menu"><i
             class="fas fa-bars"></i></button>
       </div>
       <!-- Mobile menu with close button and animation -->
@@ -526,6 +735,7 @@
         <a href="#about" class="mobile-link block py-3 text-navy/80 border-b border-gold/5">About</a>
         <a href="#products" class="mobile-link block py-3 text-navy/80 border-b border-gold/5">Products</a>
         <a href="#manufacturing" class="mobile-link block py-3 text-navy/80 border-b border-gold/5">Manufacturing</a>
+        <a href="#gallery" class="mobile-link block py-3 text-navy/80 border-b border-gold/5">Gallery</a>
         <a href="#quality" class="mobile-link block py-3 text-navy/80 border-b border-gold/5">Quality</a>
         <a href="#team" class="mobile-link block py-3 text-navy/80 border-b border-gold/5">Team</a>
         <a href="#contact" class="mobile-link block py-3 text-navy/80">Contact</a>
@@ -722,6 +932,85 @@
       </div>
     </section>
 
+    <!-- ==================== GALLERY (FIXED) ==================== -->
+    <section id="gallery" class="py-20 bg-cream">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="text-center reveal">
+          <span class="text-gold text-sm font-semibold tracking-widest">OUR GALLERY</span>
+          <h2 class="text-4xl md:text-5xl font-playfair mt-2 text-navy">Manufacturing Gallery</h2>
+          <p class="text-navy/60 max-w-2xl mx-auto mt-3">A glimpse into our textile manufacturing process, products, and
+            facilities.</p>
+        </div>
+
+        <!--
+          IMAGE MANAGEMENT — IMPORTANT
+          =============================
+          Upload your images into the SAME folder as this index.html file,
+          using these EXACT filenames (case-sensitive):
+
+            gallery1.jpeg
+            gallery2.jpeg
+            gallery3.jpeg
+            gallery4.jpeg
+            gallery5.jpeg   <-- was broken, please add this file
+            gallery6.jpeg   <-- was broken, please add this file
+            gallery7.jpeg
+            gallery8.jpeg
+            gallery9.jpeg
+
+          Supported formats: .jpeg / .jpg / .png / .webp
+          If your file uses a different extension, change the <img src="">
+          below to match your actual filename.
+
+          The gallery displays the COMPLETE image (object-fit: contain)
+          on a white background — no cropping, no stretching.
+        -->
+        <div class="gallery-grid mt-12" id="galleryGrid">
+          <!-- Gallery item 1 -->
+          <div class="gallery-item reveal" data-index="0" tabindex="0" role="button" aria-label="View image 1">
+            <img src="gallery1.jpeg" alt="Sri Selvaganapathy Textiles manufacturing - image 1" loading="lazy">
+            <div class="gallery-missing-msg">
+              <i class="fas fa-image"></i>
+              <span>Image not found</span>
+              <span class="missing-file">gallery1.jpeg</span>
+            </div>
+            <span class="gallery-zoom-icon"><i class="fas fa-expand"></i></span>
+          </div>
+          <!-- Gallery item 2 -->
+          <div class="gallery-item reveal" data-index="1" tabindex="0" role="button" aria-label="View image 2">
+            <img src="gallery2.jpeg" alt="Sri Selvaganapathy Textiles manufacturing - image 2" loading="lazy">
+            <div class="gallery-missing-msg">
+              <i class="fas fa-image"></i>
+              <span>Image not found</span>
+              <span class="missing-file">gallery2.jpeg</span>
+            </div>
+            <span class="gallery-zoom-icon"><i class="fas fa-expand"></i></span>
+          </div>
+          <!-- Gallery item 3 -->
+          <div class="gallery-item reveal" data-index="2" tabindex="0" role="button" aria-label="View image 3">
+            <img src="gallery3.jpeg" alt="Sri Selvaganapathy Textiles manufacturing - image 3" loading="lazy">
+            <div class="gallery-missing-msg">
+              <i class="fas fa-image"></i>
+              <span>Image not found</span>
+              <span class="missing-file">gallery3.jpeg</span>
+            </div>
+            <span class="gallery-zoom-icon"><i class="fas fa-expand"></i></span>
+          </div>
+          <!-- Gallery item 4 -->
+          <div class="gallery-item reveal" data-index="3" tabindex="0" role="button" aria-label="View image 4">
+            <img src="gallery4.jpeg" alt="Sri Selvaganapathy Textiles manufacturing - image 4" loading="lazy">
+            <div class="gallery-missing-msg">
+              <i class="fas fa-image"></i>
+              <span>Image not found</span>
+              <span class="missing-file">gallery4.jpeg</span>
+            </div>
+            <span class="gallery-zoom-icon"><i class="fas fa-expand"></i></span>
+          </div>
+        </div>
+      </div>
+    </section>
+    <!-- ==================== /GALLERY ==================== -->
+
     <!-- QUALITY -->
     <section id="quality" class="py-20 bg-cream">
       <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 max-w-3xl mx-auto text-center">
@@ -832,6 +1121,7 @@
             <li><a href="#home" class="hover:text-gold">Home</a></li>
             <li><a href="#about" class="hover:text-gold">About</a></li>
             <li><a href="#products" class="hover:text-gold">Products</a></li>
+            <li><a href="#gallery" class="hover:text-gold">Gallery</a></li>
             <li><a href="#contact" class="hover:text-gold">Contact</a></li>
           </ul>
         </div>
@@ -846,53 +1136,52 @@
     </footer>
   </div>
 
+  <!-- ==================== LIGHTBOX ==================== -->
+  <div id="lightbox" class="lightbox-overlay" role="dialog" aria-modal="true" aria-label="Image viewer">
+    <div class="lightbox-content">
+      <button id="lightboxClose" class="lightbox-close" aria-label="Close viewer"><i class="fas fa-times"></i></button>
+      <button id="lightboxPrev" class="lightbox-nav lightbox-prev" aria-label="Previous image"><i
+          class="fas fa-chevron-left"></i></button>
+      <img id="lightboxImg" src="" alt="Gallery image enlarged">
+      <button id="lightboxNext" class="lightbox-nav lightbox-next" aria-label="Next image"><i
+          class="fas fa-chevron-right"></i></button>
+      <div id="lightboxCounter" class="lightbox-counter">1 / 9</div>
+    </div>
+  </div>
+
   <script>
+    /* =====================================================
+       LOADING SCREEN — COMPANY WELCOME ONLY
+       ===================================================== */
     (function () {
       const loadingScreen = document.getElementById('loadingScreen');
       const step1 = document.getElementById('introStep1');
-      const step2 = document.getElementById('introStep2');
       const mainSite = document.getElementById('mainSite');
       const welcomeTitle = document.getElementById('welcomeTitle');
       const welcomeSub = document.getElementById('welcomeSub');
-      const devName = document.getElementById('devName');
-      const devTitle = document.getElementById('devTitle');
-      const nikillImg = document.getElementById('nikillImage');
 
       setTimeout(() => {
-        welcomeTitle.classList.add('exit');
-        welcomeSub.classList.add('exit');
-        document.querySelector('#introStep1 .loader-thread')?.classList.add('exit');
+        if (welcomeTitle) welcomeTitle.classList.add('exit');
+        if (welcomeSub) welcomeSub.classList.add('exit');
+        const loader = document.querySelector('#introStep1 .loader-thread');
+        if (loader) loader.classList.add('exit');
 
         setTimeout(() => {
-          step1.classList.add('hidden');
-          step2.classList.remove('hidden');
-
-          requestAnimationFrame(() => {
-            nikillImg.classList.add('show');
-            setTimeout(() => {
-              devName.classList.add('show');
-              setTimeout(() => {
-                devTitle.classList.add('show');
-                const line = document.querySelector('#introStep2 .bg-gold/40');
-                if (line) setTimeout(() => line.classList.add('show'), 200);
-              }, 300);
-            }, 400);
-          });
-
+          if (step1) step1.classList.add('hidden');
+          loadingScreen.classList.add('fade-out');
+          mainSite.classList.remove('hidden');
           setTimeout(() => {
-            loadingScreen.classList.add('fade-out');
-            mainSite.classList.remove('hidden');
-            setTimeout(() => {
-              mainSite.classList.add('show');
-              loadingScreen.style.display = 'none';
-              document.querySelectorAll('.reveal').forEach(el => el.classList.add('visible'));
-            }, 600);
-          }, 6400);
+            mainSite.classList.add('show');
+            loadingScreen.style.display = 'none';
+            document.querySelectorAll('.reveal').forEach(el => el.classList.add('visible'));
+          }, 600);
         }, 700);
       }, 1800);
     })();
 
-    // Mobile menu toggle with smooth animation
+    /* =====================================================
+       MOBILE MENU
+       ===================================================== */
     const menuBtn = document.getElementById('menuBtn');
     const closeMenuBtn = document.getElementById('closeMenuBtn');
     const mobileMenu = document.getElementById('mobileMenu');
@@ -917,15 +1206,18 @@
 
     document.addEventListener('click', function (e) {
       const header = document.querySelector('header');
-      if (!header.contains(e.target) && mobileMenu.classList.contains('open')) {
+      if (header && !header.contains(e.target) && mobileMenu.classList.contains('open')) {
         closeMenu();
       }
     });
 
+    /* Smooth scroll for all internal anchors */
     document.querySelectorAll('a[href^="#"]').forEach(anchor => {
       anchor.addEventListener('click', function (e) {
+        const href = this.getAttribute('href');
+        if (href === '#' || href.length < 2) return;
         e.preventDefault();
-        const target = document.querySelector(this.getAttribute('href'));
+        const target = document.querySelector(href);
         if (target) {
           target.scrollIntoView({ behavior: 'smooth' });
         }
@@ -935,14 +1227,151 @@
       });
     });
 
+    /* =====================================================
+       SCROLL REVEAL OBSERVER
+       ===================================================== */
     const observer = new IntersectionObserver((entries) => {
       entries.forEach(entry => {
         if (entry.isIntersecting) {
           entry.target.classList.add('visible');
+          observer.unobserve(entry.target);
         }
       });
     }, { threshold: 0.1 });
     document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+
+    /* =====================================================
+       GALLERY — BROKEN IMAGE DETECTION + LIGHTBOX
+       ===================================================== */
+    (function () {
+      const galleryItems = Array.from(document.querySelectorAll('.gallery-item'));
+      const lightbox = document.getElementById('lightbox');
+      const lightboxImg = document.getElementById('lightboxImg');
+      const lightboxCounter = document.getElementById('lightboxCounter');
+      const btnClose = document.getElementById('lightboxClose');
+      const btnPrev = document.getElementById('lightboxPrev');
+      const btnNext = document.getElementById('lightboxNext');
+
+      if (!lightbox || galleryItems.length === 0) return;
+
+      let currentIndex = 0;
+
+      /* ---- Detect broken / missing images and show a clear message ---- */
+      const missingFiles = [];
+      galleryItems.forEach((item) => {
+        const img = item.querySelector('img');
+        if (!img) return;
+
+        const markMissing = () => {
+          item.classList.add('img-missing');
+          const src = img.getAttribute('src') || '';
+          if (src && !missingFiles.includes(src)) {
+            missingFiles.push(src);
+          }
+        };
+
+        img.addEventListener('error', markMissing, { once: true });
+
+        // If already failed to load before JS ran
+        if (img.complete && img.naturalWidth === 0) {
+          markMissing();
+        }
+      });
+
+      if (missingFiles.length > 0) {
+        console.warn(
+          '[Gallery] These image files could not be loaded. Please upload them to the same folder as index.html:\n' +
+          missingFiles.map(f => '  - ' + f).join('\n')
+        );
+      }
+
+      /* ---- Lightbox data built from the DOM ---- */
+      const galleryData = galleryItems.map((item) => {
+        const img = item.querySelector('img');
+        return {
+          src: img ? img.getAttribute('src') : '',
+          alt: img ? (img.getAttribute('alt') || 'Gallery image') : 'Gallery image'
+        };
+      });
+
+      function updateLightbox() {
+        const data = galleryData[currentIndex];
+        if (!data) return;
+        lightboxImg.src = data.src;
+        lightboxImg.alt = data.alt;
+        lightboxCounter.textContent = (currentIndex + 1) + ' / ' + galleryData.length;
+      }
+
+      function openLightbox(index) {
+        if (index < 0 || index >= galleryData.length) return;
+        currentIndex = index;
+        updateLightbox();
+        lightbox.classList.add('open');
+        document.body.style.overflow = 'hidden';
+      }
+
+      function closeLightbox() {
+        lightbox.classList.remove('open');
+        document.body.style.overflow = '';
+      }
+
+      function showPrev() {
+        currentIndex = (currentIndex - 1 + galleryData.length) % galleryData.length;
+        updateLightbox();
+      }
+
+      function showNext() {
+        currentIndex = (currentIndex + 1) % galleryData.length;
+        updateLightbox();
+      }
+
+      galleryItems.forEach((item, index) => {
+        item.addEventListener('click', () => openLightbox(index));
+        item.addEventListener('keydown', (e) => {
+          if (e.key === 'Enter' || e.key === ' ') {
+            e.preventDefault();
+            openLightbox(index);
+          }
+        });
+      });
+
+      btnClose.addEventListener('click', closeLightbox);
+      btnPrev.addEventListener('click', showPrev);
+      btnNext.addEventListener('click', showNext);
+
+      lightbox.addEventListener('click', (e) => {
+        if (e.target === lightbox) {
+          closeLightbox();
+        }
+      });
+
+      document.addEventListener('keydown', (e) => {
+        if (!lightbox.classList.contains('open')) return;
+        if (e.key === 'Escape') closeLightbox();
+        if (e.key === 'ArrowLeft') showPrev();
+        if (e.key === 'ArrowRight') showNext();
+      });
+
+      let touchStartX = 0;
+      lightbox.addEventListener('touchstart', (e) => {
+        if (e.changedTouches && e.changedTouches[0]) {
+          touchStartX = e.changedTouches[0].screenX;
+        }
+      }, { passive: true });
+
+      lightbox.addEventListener('touchend', (e) => {
+        if (!e.changedTouches || !e.changedTouches[0]) return;
+        const touchEndX = e.changedTouches[0].screenX;
+        const diff = touchEndX - touchStartX;
+        if (Math.abs(diff) > 50) {
+          if (diff > 0) {
+            showPrev();
+          } else {
+            showNext();
+          }
+        }
+      }, { passive: true });
+    })();
   </script>
 </body>
 
